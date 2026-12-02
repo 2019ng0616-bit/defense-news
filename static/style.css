@@ -7,26 +7,21 @@ html{
 
 body{
     margin:0;
-    background: radial-gradient(circle at 20% 20%, #0b1020, #050814 60%, #000000);
+    background: radial-gradient(circle at 20% 20%, #1a1e13, #12140c 60%, #0a0b06);
     color:#f2f2f2;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 
-/* 星の粒子レイヤー（ゆっくり動く） */
+/* 迷彩レイヤー（渋めのオリーブ系・静止） */
 body::before{
     content:"";
     position:fixed;
     inset:0;
-    background:url("https://www.transparenttextures.com/patterns/stardust.png");
-    opacity:0.18;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cpath d='M-20 90c50-38 130-30 165 8s-8 92-58 108-118-6-128-44 12-52 21-72Z' fill='%23222815'/%3E%3Cpath d='M300-30c58 6 96 44 92 86s-52 66-104 58S204 84 210 40s44-76 90-70Z' fill='%231e2413'/%3E%3Cpath d='M120 300c44-26 108-14 128 22s-16 78-60 84-96-16-100-48 8-44 32-58Z' fill='%23242b16'/%3E%3Cpath d='M390 250c52-8 96 22 94 60s-44 62-90 54-76-38-68-70 28-38 64-44Z' fill='%23202813'/%3E%3Cpath d='M-30 420c40-20 92-8 106 26s-20 66-58 68-84-18-84-44 22-38 36-50Z' fill='%231e2413'/%3E%3Cpath d='M430 440c36-14 78 2 88 32s-14 58-50 60-72-14-74-40 12-42 36-52Z' fill='%23222815'/%3E%3C/svg%3E");
+    background-size:520px 520px;
+    opacity:0.55;
     pointer-events:none;
     z-index:-1;
-    animation:starsMove 40s linear infinite;
-}
-
-@keyframes starsMove{
-    0%{ background-position:0 0; }
-    100%{ background-position:1000px 1000px; }
 }
 
 /* ===========================
@@ -35,7 +30,7 @@ body::before{
 header{
     position:relative;
     overflow:hidden;
-    background: linear-gradient(135deg,#101935,#1b2a4f);
+    background: linear-gradient(135deg,#20260f,#39431f);
     padding:28px;
     text-align:center;
     box-shadow:0 3px 18px rgba(0,0,0,.6);
@@ -49,9 +44,9 @@ header::after{
     top:0; left:-120%;
     width:240%; height:3px; 
     background:linear-gradient(90deg,
-        rgba(78,161,255,0) 0%,
-        rgba(78,161,255,0.6) 50%,
-        rgba(78,161,255,0) 100%
+        rgba(194,178,128,0) 0%,
+        rgba(194,178,128,0.55) 50%,
+        rgba(194,178,128,0) 100%
     );
     animation:headerBeam 4s linear infinite;
     opacity:0.8;
@@ -80,7 +75,7 @@ header::before{
 .logo{
     font-size:28px;
     font-weight:bold;
-    color:#eaf1ff;
+    color:#f0ead6;
     text-shadow:
         0 0 8px rgba(120,160,255,0.5),
         0 0 16px rgba(120,160,255,0.4);
@@ -99,7 +94,7 @@ header::before{
 h1{
     font-size:40px;
     margin-bottom:10px;
-    color:#e6edff; 
+    color:#efe9d8; 
     letter-spacing:0.06em;
 
     /* 発光効果 */
@@ -111,23 +106,30 @@ h1{
     /* グラデーションを薄く重ねる */
     background: linear-gradient(
         90deg,
-        #bcd3ff 0%,
+        #ddd2ab 0%,
         #ffffff 40%,
-        #9db8ff 100%
+        #c8bd96 100%
     );
     -webkit-background-clip:text;
     background-clip:text;
 }
 
 .subtitle{
-    color:#9db8ff;
+    color:#c8bd96;
     font-size:18px;
     margin-top:6px;
 }
 
 /* ブランド名（見出しの上に小さく併記） */
+.title-icon{
+    width:0.95em;
+    height:0.95em;
+    vertical-align:-0.1em;
+    margin-right:0.16em;
+}
+
 .brand{
-    color:#9db8ff;
+    color:#c8bd96;
     font-size:15px;
     font-weight:600;
     letter-spacing:0.35em;
@@ -136,7 +138,7 @@ h1{
 
 /* 説明文（タイトル直下） */
 .tagline{
-    color:#8ea3c7;
+    color:#a39a7d;
     font-size:14px;
     line-height:1.6;
     margin:8px 0 0;
@@ -151,7 +153,7 @@ h1{
 
 .events-heading{
     margin:0 0 8px;
-    color:#9db8ff;
+    color:#c8bd96;
     font-size:13px;
     font-weight:600;
     letter-spacing:0.18em;
@@ -170,7 +172,7 @@ h1{
 }
 
 .events-more{
-    color:#cfe0ff;
+    color:#e2d9ba;
     font-size:13px;
     font-weight:700;
     text-decoration:none;
@@ -213,7 +215,7 @@ h1{
 
 .event-name{
     margin:0 0 2px;
-    color:#eaf1ff;
+    color:#f0ead6;
     font-size:14px;
     font-weight:600;
     line-height:1.45;
@@ -221,14 +223,14 @@ h1{
 
 .event-original{
     margin:0 0 2px;
-    color:#93a5c4;
+    color:#9a917a;
     font-size:11px;
     line-height:1.4;
 }
 
 .event-org{
     margin:0 0 2px;
-    color:#9db8ff;
+    color:#c8bd96;
     font-size:11px;
     font-weight:600;
     letter-spacing:0.04em;
@@ -243,7 +245,7 @@ h1{
 
 .event-date{
     margin:0;
-    color:#8ea3c7;
+    color:#a39a7d;
     font-size:12px;
 }
 
@@ -260,7 +262,7 @@ h1{
 }
 
 .event-name-link:hover{
-    color:#9db8ff;
+    color:#c8bd96;
     text-decoration:underline;
 }
 
@@ -328,7 +330,7 @@ h1{
 .toc-category-name{
     display:block;
     margin-bottom:6px;
-    color:#9db8ff;
+    color:#c8bd96;
     font-size:12px;
     font-weight:800;
     letter-spacing:0.12em;
@@ -341,7 +343,7 @@ h1{
     max-width:1200px;
     margin:36px auto 2px;
     padding:0 20px;
-    color:#9db8ff;
+    color:#c8bd96;
     font-size:16px;
     font-weight:800;
     letter-spacing:0.14em;
@@ -374,12 +376,12 @@ section{
 
 /* ソース見出し */
 .source{
-    border-left:6px solid #4ea1ff;
+    border-left:6px solid #bfa75e;
     padding-left:15px;
     margin:20px 0 16px;
     font-size:20px;
     font-weight:600;
-    color:#e0e7ff;
+    color:#e8e0c8;
     text-shadow:0 0 6px rgba(78,161,255,0.4);
 }
 
@@ -439,7 +441,7 @@ section{
 
 /* 原題（日本語タイトルの下に小さく表示） */
 .original-title{
-    color:#93a5c4;
+    color:#9a917a;
     font-size:13px;
     line-height:1.5;
     margin:0 0 8px;
@@ -475,7 +477,7 @@ section{
     border:1px solid rgba(78,161,255,0.38);
     border-radius:999px;
     background:rgba(78,161,255,0.14);
-    color:#bcd3ff;
+    color:#ddd2ab;
     font-size:12px;
     line-height:1.5;
 }
@@ -511,7 +513,7 @@ a.tag:hover{
 .date-badge.is-yesterday{
     background:rgba(255,255,255,0.14);
     border:1px solid rgba(255,255,255,0.35);
-    color:#eaf1ff;
+    color:#f0ead6;
 }
 
 /* ===========================
@@ -547,7 +549,7 @@ a.tag:hover{
 }
 
 .button:hover{
-    background:#4ea1ff;
+    background:#bfa75e;
     transform:translateY(-2px);
     box-shadow:0 0 18px rgba(78,161,255,0.9);
 }
@@ -565,14 +567,14 @@ footer{
     font-size:12px;
     color:#777;
     border-top:1px solid rgba(255,255,255,0.08);
-    background:linear-gradient(180deg,#0b1020,#050814);
+    background:linear-gradient(180deg,#14170e,#0b0d07);
 }
 
 /* サイトフッター（全ページ共通） */
 .site-footer{
     padding:28px 20px 36px;
     font-size:13px;
-    color:#8ea3c7;
+    color:#a39a7d;
     line-height:1.7;
 }
 
@@ -627,15 +629,15 @@ footer{
 }
 
 .stat-update{
-    color:#8ea3c7;
+    color:#a39a7d;
 }
 
 .stat-label{
-    color:#8ea3c7;
+    color:#a39a7d;
 }
 
 .stat-value{
-    color:#eaf1ff;
+    color:#f0ead6;
     font-size:15px;
     font-weight:700;
 }
@@ -715,19 +717,19 @@ footer{
 }
 
 .archive-list a{
-    color:#e0e7ff;
+    color:#e8e0c8;
     font-size:17px;
     font-weight:600;
     text-decoration:none;
 }
 
 .archive-list a:hover{
-    color:#4ea1ff;
+    color:#bfa75e;
     text-decoration:underline;
 }
 
 .archive-count{
-    color:#8ea3c7;
+    color:#a39a7d;
     font-size:13px;
 }
 
@@ -777,7 +779,7 @@ footer{
     border:1px solid rgba(255,255,255,0.08);
     border-radius:10px;
     padding:12px 20px;
-    color:#9db8ff;
+    color:#c8bd96;
     font-size:14px;
     font-weight:bold;
     cursor:pointer;
@@ -786,11 +788,11 @@ footer{
 
 #search-clear:hover{
     border-color:rgba(78,161,255,0.6);
-    color:#eaf1ff;
+    color:#f0ead6;
 }
 
 .search-result-count{
-    color:#9db8ff;
+    color:#c8bd96;
     font-size:14px;
     margin:10px 0 0;
     min-height:1em;
@@ -886,14 +888,14 @@ footer{
     transform:translateY(-3px);
 }
 
-.rocket-icon{
+.jet-icon{
     display:block;
     width:46px;
     height:46px;
 }
 
 .back-to-top-label{
-    color:#eaf1ff;
+    color:#f0ead6;
     font-size:10px;
     font-weight:700;
     letter-spacing:0.06em;
@@ -906,7 +908,7 @@ footer{
     pointer-events:auto;
 }
 .back-to-top:hover{
-    color:#eaf1ff;
+    color:#f0ead6;
     border-color:rgba(78,161,255,0.8);
 }
 .back-to-top.launch{
@@ -931,7 +933,7 @@ footer{
     border-radius:12px;
     border:1px solid rgba(157,184,255,0.5);
     background:rgba(16,25,53,0.85);
-    color:#eaf1ff;
+    color:#f0ead6;
     font-size:20px;
     line-height:1;
     cursor:pointer;
@@ -949,7 +951,7 @@ footer{
     padding:8px;
     border-radius:14px;
     border:1px solid rgba(157,184,255,0.35);
-    background:linear-gradient(135deg,#101935,#1b2a4f);
+    background:linear-gradient(135deg,#1c2113,#2e3620);
     box-shadow:0 10px 30px rgba(0,0,0,0.55);
     text-align:left;
 }
@@ -957,7 +959,7 @@ footer{
     display:none;
 }
 .menu-panel a{
-    color:#eaf1ff;
+    color:#f0ead6;
     text-decoration:none;
     font-size:15px;
     padding:10px 12px;
