@@ -398,6 +398,21 @@ section{
     margin-bottom:8px;
 }
 
+/* 画像があるカードでは、媒体名を画像の左上にチップとして重ねる。
+   画像は負マージンでカード端まで広がるため、通常フローでは媒体名に被る */
+.card:has(> .card-image) > .card-source{
+    position:absolute;
+    top:10px;
+    left:10px;
+    z-index:2;
+    margin:0;
+    padding:4px 9px;
+    border-radius:6px;
+    background:rgba(10,14,8,0.78);
+    color:#e8d9a0;
+    backdrop-filter:blur(4px);
+}
+
 .source{
     border-left:6px solid #bfa75e;
     padding-left:15px;
@@ -913,8 +928,8 @@ footer{
 
 .jet-icon{
     display:block;
-    width:46px;
-    height:46px;
+    width:54px;
+    height:54px;
 }
 
 .back-to-top-label{
