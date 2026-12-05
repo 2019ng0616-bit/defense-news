@@ -620,6 +620,16 @@ footer{
     margin:0 0 12px;
 }
 
+.footer-links{
+    margin:0 0 12px;
+}
+
+.footer-links a{
+    color:#e8d9a0;
+    text-decoration:underline;
+    text-underline-offset:3px;
+}
+
 .footer-note{
     max-width:760px;
     margin:0 auto 10px;
