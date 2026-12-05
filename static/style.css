@@ -1023,3 +1023,10 @@ footer{
 .menu-panel a:hover{
     background:rgba(191,167,94,0.18);
 }
+
+.ic{
+    width:1em;
+    height:1em;
+    vertical-align:-0.13em;
+    margin-right:0.32em;
+}
